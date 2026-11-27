@@ -1,290 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beatrix Széchenyi — multidisciplinary artist. Selected works, workshops and contact.">
-  <title>Beatrix Széchenyi — Multidisciplinary Artist</title>
-  <style>
-    :root {
-      --paper: #ffffff;
-      --ink: #171715;
-      --muted: #77766f;
-      --line: #d9d7d0;
-      --gutter: clamp(20px, 4vw, 64px);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: .58; }
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 26px var(--gutter);
-      border-bottom: 1px solid var(--line);
-      gap: 24px;
-    }
-    .wordmark {
-      font-size: 13px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    nav {
-      display: flex;
-      gap: clamp(16px, 3vw, 42px);
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    .intro {
-      min-height: 53vh;
-      padding: clamp(72px, 12vw, 170px) var(--gutter) 70px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 25px;
-    }
-    h1 {
-      font-size: clamp(30px, 5.2vw, 72px);
-      line-height: 1;
-      letter-spacing: -.055em;
-      font-weight: 400;
-      text-transform: uppercase;
-      margin: 0;
-      max-width: 1200px;
-      white-space: nowrap;
-    }
-    .subtitle-row {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-top: 42px;
-      max-width: 1000px;
-    }
-    .subtitle {
-      font-size: clamp(14px, 1.5vw, 19px);
-      letter-spacing: .02em;
-      margin: 0;
-    }
-    .intro-note {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
-      max-width: 230px;
-      margin: 0;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 22px var(--gutter);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .section-head h2, .section-head p {
-      margin: 0;
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .section-head p { color: var(--muted); }
-    .gallery {
-      padding: 54px var(--gutter) 100px;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: clamp(18px, 3vw, 42px) clamp(12px, 2vw, 28px);
-      align-items: start;
-    }
-    .work { margin: 0; }
-    .work:nth-child(1) { grid-column: 1 / span 7; }
-    .work:nth-child(2) { grid-column: 9 / span 4; margin-top: 115px; }
-    .work:nth-child(3) { grid-column: 2 / span 4; margin-top: 35px; }
-    .work:nth-child(4) { grid-column: 7 / span 6; margin-top: 145px; }
-    .art-placeholder {
-      position: relative;
-      overflow: hidden;
-      background: #f0f0f0;
-      min-height: 260px;
-      aspect-ratio: 1.18 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #77756e;
-    }
-    .work:nth-child(2) .art-placeholder { aspect-ratio: .78 / 1; }
-    .work:nth-child(3) .art-placeholder { aspect-ratio: .9 / 1; }
-    .work:nth-child(4) .art-placeholder { aspect-ratio: 1.3 / 1; }
-    .art-placeholder::before, .art-placeholder::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(30, 30, 28, .18);
-      border-radius: 50%;
-      width: 52%;
-      aspect-ratio: 1;
-      transform: rotate(-24deg);
-    }
-    .art-placeholder::after {
-      width: 34%;
-      border-radius: 0;
-      transform: rotate(32deg);
-    }
-    .placeholder-label {
-      position: relative;
-      z-index: 1;
-      background: rgba(247,246,242,.78);
-      padding: 8px 11px;
-      font-size: 9px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    figcaption {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 12px;
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    figcaption span:last-child { color: var(--muted); text-align: right; }
-    .invitation {
-      padding: clamp(70px, 11vw, 150px) var(--gutter);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: end;
-    }
-    .invitation .eyebrow { margin-bottom: 28px; }
-    .invitation h2 {
-      font-size: clamp(42px, 7vw, 100px);
-      line-height: .9;
-      letter-spacing: -.075em;
-      font-weight: 400;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .invitation-copy {
-      max-width: 390px;
-      justify-self: end;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    .invitation-copy p { margin: 0 0 26px; }
-    .text-link {
-      display: inline-block;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 7px;
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px var(--gutter);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      font-size: 9px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .social { color: var(--ink); }
-    @media (max-width: 700px) {
-      .site-header { align-items: flex-start; flex-direction: column; }
-      nav { flex-wrap: wrap; }
-      .intro { min-height: 38vh; }
-      h1 { font-size: clamp(25px, 7.2vw, 48px); letter-spacing: -.06em; }
-      .subtitle-row { align-items: flex-start; flex-direction: column; }
-      .gallery { display: block; padding-top: 32px; }
-      .work, .work:nth-child(n) { margin: 0 0 42px; }
-      .work:nth-child(2), .work:nth-child(3) { width: 82%; margin-left: auto; }
-      .art-placeholder { min-height: 220px; }
-      .invitation { grid-template-columns: 1fr; }
-      .invitation-copy { justify-self: start; }
-      footer { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEATRIX SZÉCHENYI</title>
+<meta name="description" content="art portfolio">
+<style>
+  :root { --ink:#000; --paper:#fff; --soft:#f1f1f1; --line:#d9d9d9; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:15px; line-height:1.5;
+    -webkit-text-size-adjust:100%; text-transform:lowercase; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; text-underline-offset:4px; }
+  a:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 clamp(18px,4vw,56px); }
+
+  header { padding-top:clamp(18px,3vw,36px); }
+  .top { display:flex; justify-content:flex-end; gap:clamp(16px,3vw,32px); }
+  .name { display:block; margin:clamp(40px,9vw,96px) 0 18px;
+    font-size:clamp(26px,5.2vw,56px); font-weight:400; letter-spacing:.14em; line-height:1.1;
+    text-transform:none; }
+  .cats { display:flex; flex-wrap:wrap; gap:6px clamp(16px,2.4vw,30px); padding-bottom:clamp(36px,6vw,72px); }
+
+  section { scroll-margin-top:24px; padding-bottom:clamp(56px,9vw,120px); }
+  h2 { margin:0 0 20px; font-size:15px; font-weight:400; }
+
+  /* gallery: 4 columns x 4 rows (16 images per category) */
+  .g { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,2vw,28px); }
+  .ph { background:var(--soft); border:1px solid var(--line); overflow:hidden; aspect-ratio:4/5; }
+  .ph img { display:block; width:100%; height:100%; object-fit:cover; }
+
+  .info { border-top:1px solid var(--line); padding:clamp(28px,4vw,48px) 0 clamp(48px,7vw,96px); }
+  .info h2 { margin-bottom:14px; }
+  .info p { margin:0 0 6px; }
+  .muted { color:#777; }
+  footer { padding-bottom:40px; }
+
+  @media (max-width:700px) {
+    body { font-size:14px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#top">Beatrix Széchenyi</a>
-    <nav aria-label="Main navigation">
-      <a href="#works">Selected works</a>
-      <a href="#workshops">Workshops</a>
-      <a href="https://www.instagram.com/szechenyibeatrix/" target="_blank" rel="noopener">Instagram ↗</a>
+<div class="wrap">
+
+  <header>
+    <nav class="top" aria-label="main menu">
+      <a href="#contact">contact</a>
+      <a href="#workshops">workshops</a>
+      <a href="https://www.instagram.com/szechenyibeatrix/" target="_blank" rel="noopener">instagram</a>
+    </nav>
+
+    <a class="name" href="#top" id="top">BEATRIX SZÉCHENYI</a>
+
+    <nav class="cats" aria-label="categories">
+      <a href="#graphics">graphics</a>
+      <a href="#drawing">drawing</a>
+      <a href="#installation">installation and objects</a>
+      <a href="#macerata">macerata</a>
+      <a href="#mixed-media">mixed media</a>
+      <a href="#diploma-work">diploma work</a>
+      <a href="#sketchbooks">sketchbooks and diary</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="intro">
-      <p class="eyebrow">Artist portfolio · 2026</p>
-      <h1>Beatrix Széchenyi</h1>
-      <div class="subtitle-row">
-        <p class="subtitle">Multidisciplinary Artist</p>
-      </div>
-    </section>
+  <main>
 
-    <div class="section-head" id="works">
-      <h2>Selected Works</h2>
-      <p>Portfolio · Various media</p>
+  <section id="graphics" aria-label="graphics">
+    <h2>graphics</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="graphics – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="graphics – image placeholder 16"></div>
     </div>
+  </section>
 
-    <section class="gallery" aria-label="Selected works gallery">
-      <figure class="work">
-        <div class="art-placeholder"><span class="placeholder-label">Artwork image</span></div>
-        <figcaption><span>01 — Selected work</span><span>Mixed media</span></figcaption>
-      </figure>
-      <figure class="work">
-        <div class="art-placeholder"><span class="placeholder-label">Artwork image</span></div>
-        <figcaption><span>02 — Selected work</span><span>Study</span></figcaption>
-      </figure>
-      <figure class="work">
-        <div class="art-placeholder"><span class="placeholder-label">Artwork image</span></div>
-        <figcaption><span>03 — Selected work</span><span>Experiment</span></figcaption>
-      </figure>
-      <figure class="work">
-        <div class="art-placeholder"><span class="placeholder-label">Artwork image</span></div>
-        <figcaption><span>04 — Selected work</span><span>Mixed media</span></figcaption>
-      </figure>
+  <section id="drawing" aria-label="drawing">
+    <h2>drawing</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="drawing – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="drawing – image placeholder 16"></div>
+    </div>
+  </section>
+
+  <section id="installation" aria-label="installation and objects">
+    <h2>installation and objects</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="installation and objects – image placeholder 16"></div>
+    </div>
+  </section>
+
+  <section id="macerata" aria-label="macerata">
+    <h2>macerata</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="macerata – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="macerata – image placeholder 16"></div>
+    </div>
+  </section>
+
+  <section id="mixed-media" aria-label="mixed media">
+    <h2>mixed media</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="mixed media – image placeholder 16"></div>
+    </div>
+  </section>
+
+  <section id="diploma-work" aria-label="diploma work">
+    <h2>diploma work</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="diploma work – image placeholder 16"></div>
+    </div>
+  </section>
+
+  <section id="sketchbooks" aria-label="sketchbooks and diary">
+    <h2>sketchbooks and diary</h2>
+    <div class="g">
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 1"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 2"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 3"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 4"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 5"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 6"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 7"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 8"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 9"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 10"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 11"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 12"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 13"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 14"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 15"></div>
+        <div class="ph" role="img" aria-label="sketchbooks and diary – image placeholder 16"></div>
+    </div>
+  </section>
+
+    <section id="workshops" class="info" aria-label="workshops">
+      <h2>workshops</h2>
+      <!-- WORKSHOPS: write the workshop details here later, e.g. <p>your text</p> -->
+      <p class="muted">details coming soon.</p>
     </section>
 
-    <section class="invitation" id="workshops">
-      <div>
-        <p class="eyebrow">Workshops & collaborations</p>
-        <h2>Let's make<br>something.</h2>
-      </div>
-      <div class="invitation-copy">
-        <p>For workshop invitations, creative collaborations and enquiries, please get in touch via Instagram.</p>
-        <a class="text-link" href="https://www.instagram.com/szechenyibeatrix/" target="_blank" rel="noopener">Get in touch ↗</a>
-      </div>
+    <section id="contact" class="info" aria-label="contact">
+      <h2>contact</h2>
+      <!-- E-MAIL: replace the line below with: <p><a href="mailto:YOUR@EMAIL.COM">YOUR@EMAIL.COM</a></p> -->
+      <p class="muted">e-mail: to be added</p>
+      <!-- PHONE: replace the line below with: <p><a href="tel:+000000000000">+00 00 000 0000</a></p> -->
+      <p class="muted">phone: to be added</p>
+      <p><a href="https://www.instagram.com/szechenyibeatrix/" target="_blank" rel="noopener">instagram</a></p>
     </section>
   </main>
 
-  <footer>
-    <span>© 2026 Beatrix Széchenyi</span>
-    <a class="social" href="https://www.instagram.com/szechenyibeatrix/" target="_blank" rel="noopener">Instagram ↗</a>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <footer></footer>
+</div>
+
+<!--
+  HOW TO ADD YOUR OWN PHOTOS LATER:
+  find a grey box such as  <div class="ph" ...></div>  and put the picture inside it:
+  <div class="ph"><img src="images/your-photo.jpg" alt="short description"></div>
+  (upload your photos to a folder named "images" in the repository)
+-->
 </body>
 </html>
