@@ -115,11 +115,28 @@
 
   .info { padding:0 0 clamp(48px,7vw,96px); }
   .info h2 { margin:0 0 14px; font-size:13px; font-weight:400; color:var(--red); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; display:inline-block; }
-  .wk-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:28px; }
-  .wk-item { display:flex; align-items:center; gap:20px; font-size:13px; line-height:1.4; color:#111111; }
+  .wk-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:clamp(28px,3vw,44px); }
+  .wk-item { display:grid; grid-template-columns:47% 1fr; gap:clamp(20px,3.4vw,48px); align-items:start; color:#111111; }
   .wk-item:hover { text-decoration:none; }
   .wk-item:hover .wk-title, .wk-item:focus-visible .wk-title { color:var(--red); }
-  .wk-img { flex:none; width:clamp(64px,8vw,96px); aspect-ratio:1 / 1; background:var(--soft); border:1px solid var(--line); }
+  .wk-img { display:block; width:100%; aspect-ratio:3 / 2; background:var(--soft); border:1px solid var(--line); }
+  .wk-title { display:block; }
+  .wk-t1, .wk-t2 { display:block; text-transform:uppercase; font-weight:400; }
+  .wk-t1 { font-size:clamp(22px,3.4vw,56px); letter-spacing:-.045em; line-height:1.02; }
+  .wk-t2 { font-size:clamp(13px,1.65vw,26px); letter-spacing:-.025em; line-height:1.15; margin-top:.3em; }
+  .info h2.wk-head { display:block; color:var(--ink); text-decoration:none; font-size:inherit; margin:0 0 clamp(24px,3vw,40px); }
+  @media (max-width:700px) { .wk-item { grid-template-columns:1fr; gap:14px; } }
+  .info h2.wk-one { display:block; color:var(--ink); text-decoration:none; text-transform:uppercase; font-weight:400; font-size:clamp(20px,2.9vw,48px); letter-spacing:-.045em; line-height:1.05; margin:0 0 clamp(14px,1.6vw,22px); }
+  .info p.wk-lead { margin:0 0 clamp(28px,4vw,52px); }
+  .wk-session { border-top:1px solid var(--line); padding-top:clamp(24px,3.2vw,44px); margin-bottom:clamp(28px,4vw,56px); }
+  .wk-st { margin:0 0 clamp(10px,1.2vw,16px); font-size:clamp(18px,2.4vw,40px); letter-spacing:-.045em; line-height:1.05; font-weight:400; text-transform:uppercase; }
+  .info p.wk-sd { color:#777777; margin:0 0 clamp(20px,2.6vw,36px); }
+  .wk-row { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(8px,1.4vw,16px); }
+  .wk-row .ph { aspect-ratio:3 / 2; }
+  .wk-more summary { display:inline-block; list-style:none; cursor:pointer; color:var(--red); font-size:14px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; margin-top:clamp(16px,2vw,28px); }
+  .wk-more summary::-webkit-details-marker { display:none; }
+  .wk-more[open] summary { margin-bottom:clamp(16px,2vw,28px); }
+  .wk-more[open] .s-more, .wk-more:not([open]) .s-less { display:none; }
   .wk-text { max-width:560px; margin-bottom:clamp(40px,6vw,80px) !important; }
   .info p { margin:0 0 6px; font-size:13px; font-weight:400; color:#111111; }
   .info a.ig { color:#111111; }
@@ -357,27 +374,55 @@
     <section id="workshops" class="info" aria-label="workshops">
       <h2>workshops</h2>
       <ul class="wk-list">
-        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title">DRAW LIKE A KID! / La cicogna triste, Macerata</span></a></li>
-        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title">Sketchbook making / La cicogna triste</span></a></li>
+        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></span></a></li>
+        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></span></a></li>
       </ul>
     </section>
 
-    <section id="workshop-draw-like-a-kid" class="info" aria-label="DRAW LIKE A KID! / La cicogna triste, Macerata">
-      <h2>DRAW LIKE A KID! / La cicogna triste, Macerata</h2>
+    <section id="workshop-draw-like-a-kid" class="info" aria-label="Draw like a kid! La cicogna triste, Macerata, Italy">
+      <h2 class="wk-one">Draw like a kid! / La cicogna triste, Macerata, Italy</h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
-      <p class="wk-text">a few lines about this workshop will be added here.</p>
-      <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 1"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 2"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 3"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 4"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 5"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="draw like a kid – image placeholder 6"></div></figure>
+      <p class="wk-lead">a few lines about this workshop will be added here.</p>
+      <div class="wk-session">
+        <h3 class="wk-st">Draw like a kid I. / 2026.11.15</h3>
+        <!-- SESSION TEXT: replace the line below with two lines about this session -->
+        <p class="wk-sd">two lines about this session will be added here.</p>
+        <div class="wk-row">
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 1"></div>
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 2"></div>
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 3"></div>
+        </div>
+        <details class="wk-more">
+          <summary><span class="s-more">more photos</span><span class="s-less">fewer photos</span></summary>
+          <div class="wk-row">
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 4"></div>
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 5"></div>
+          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 6"></div>
+          </div>
+        </details>
+      </div>
+      <div class="wk-session">
+        <h3 class="wk-st">Draw like a kid II. / 2026.11.22</h3>
+        <!-- SESSION TEXT: replace the line below with two lines about this session -->
+        <p class="wk-sd">two lines about this session will be added here.</p>
+        <div class="wk-row">
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 1"></div>
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 2"></div>
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 3"></div>
+        </div>
+        <details class="wk-more">
+          <summary><span class="s-more">more photos</span><span class="s-less">fewer photos</span></summary>
+          <div class="wk-row">
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 4"></div>
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 5"></div>
+          <div class="ph" role="img" aria-label="draw like a kid II. – image placeholder 6"></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section id="workshop-sketchbook-making" class="info" aria-label="Sketchbook making / La cicogna triste">
-      <h2>Sketchbook making / La cicogna triste</h2>
+    <section id="workshop-sketchbook-making" class="info" aria-label="Sketchbook making La cicogna triste, Macerata, Italy">
+      <h2 class="wk-head"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
       <p class="wk-text">a few lines about this workshop will be added here.</p>
       <div class="g">
@@ -541,6 +586,32 @@
       ph.classList.add('clickable'); ph.setAttribute('tabindex', '0'); ph.setAttribute('role', 'button'); ph.setAttribute('aria-label', 'view larger');
       ph.addEventListener('click', function () { open(fig); });
       ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(fig); } });
+    });
+    /* workshop pictures: click one to see it large and page between the pictures of the same session / page */
+    function showViewer() {
+      opener = document.activeElement;
+      viewer.hidden = false; document.body.style.overflow = 'hidden'; viewer.scrollTop = 0; closeBtn.focus();
+    }
+    function openGroup(phs, start) {
+      slides = phs.map(function (ph) {
+        var im = ph.querySelector('img');
+        return im ? { src: im.getAttribute('src'), alt: im.alt } : { src: '', alt: '' };
+      });
+      infos = []; note = ''; idx = start;
+      render(); showViewer();
+    }
+    document.querySelectorAll('[id^="workshop-"]').forEach(function (sec) {
+      var sessions = Array.prototype.slice.call(sec.querySelectorAll('.wk-session'));
+      var groups = sessions.length ? sessions : [sec.querySelector('.g')];
+      groups.forEach(function (grp) {
+        if (!grp) { return; }
+        var phs = Array.prototype.slice.call(grp.querySelectorAll('.ph'));
+        phs.forEach(function (ph, i) {
+          ph.classList.add('clickable'); ph.setAttribute('tabindex', '0'); ph.setAttribute('role', 'button'); ph.setAttribute('aria-label', 'view larger');
+          ph.addEventListener('click', function () { openGroup(phs, i); });
+          ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGroup(phs, i); } });
+        });
+      });
     });
     closeBtn.addEventListener('click', close);
     viewer.querySelector('.v-prev').addEventListener('click', function () { step(-1); });
