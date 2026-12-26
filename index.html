@@ -154,14 +154,17 @@
   .ph.clickable:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
   .viewer { position:fixed; inset:0; z-index:50; background:var(--paper); overflow:auto; }
   .viewer[hidden] { display:none; }
-  .v-close { position:absolute; top:calc(clamp(18px,3vw,36px) - 8px); right:calc(clamp(18px,4vw,56px) - 10px); padding:8px 10px; color:var(--red); }
+  .v-head { position:sticky; top:0; z-index:1; background:var(--paper); display:flex; justify-content:space-between; align-items:center; gap:16px;
+    max-width:1280px; margin:0 auto; padding:clamp(18px,3vw,36px) clamp(18px,4vw,56px) 12px; }
+  .v-name { font-size:clamp(22px,3vw,40px); letter-spacing:-.055em; line-height:1; text-transform:uppercase; }
+  .v-close { padding:8px 10px; margin-right:-10px; color:var(--red); }
   .v-btn { background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-transform:lowercase; }
   .v-btn:hover { color:var(--red); }
   .v-btn:disabled, .v-btn:disabled:hover { color:#c9c3b8; cursor:default; }
   .v-btn.v-close { color:var(--red); }
   .v-btn:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
-  .v-body { max-width:1280px; margin:0 auto; padding:clamp(64px,8vw,96px) clamp(18px,4vw,56px) 48px;
-    display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:clamp(24px,4vw,56px); align-items:start; font-size:13px; }
+  .v-body { max-width:1280px; margin:0 auto; padding:clamp(16px,3vw,32px) clamp(18px,4vw,56px) 48px;
+    display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:clamp(24px,4vw,56px); align-items:start; font-size:13px; }
   .v-img { display:block; max-width:100%; max-height:calc(100vh - 190px); margin:0 auto; object-fit:contain; }
   .v-img[hidden], .v-empty[hidden] { display:none; }
   .v-empty { width:min(100%, calc(100vh - 190px)); aspect-ratio:1 / 1; margin:0 auto; background:var(--soft); border:1px solid var(--line); }
@@ -177,6 +180,21 @@
     .v-img { max-height:60vh; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .v-info dd.size-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 8px; }
+  .more-btn { margin-left:auto; font-size:11px; color:var(--red); text-transform:uppercase; white-space:nowrap; }
+  .more-btn .star { margin:0 .15em; }
+  /* work titles keep their capital letters */
+  .item .caption, .v-info dl dt:first-of-type + dd { text-transform:none; }
+  .studies { text-transform:none; text-align:left; width:50%; margin:0 auto 28px 0; }
+  @media (max-width:700px) { .studies { width:100%; } }
+  .info .studies p { margin-bottom:10px; }
+  .about-photo { float:right; width:36%; max-width:420px; height:auto; margin:64px 8% 0 0; }
+  #about-me::after { content:""; display:block; clear:both; }
+  @media (max-width:700px) { .about-photo { float:none; display:block; width:100%; margin:0 0 24px; } }
+  /* on the about me tab the name moves from the header into the text */
+  body:has(#about-me:not([hidden])) .hero .name { visibility:hidden; }
+  .about-name { display:inline-block; vertical-align:baseline; font-size:clamp(30px,5.2vw,66px); white-space:nowrap; margin:36px 0; }
+  @media (max-width:700px) { .about-name { white-space:normal; margin:24px 0; } }
 </style>
 </head>
 <body>
@@ -212,175 +230,374 @@
 
   <section id="drawings" aria-label="drawings">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 1"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 2"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 3"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 4"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 5"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 6"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 7"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 8"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 9"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 10"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 11"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 12"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 13"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 14"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 15"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 16"></div><figcaption class="caption">work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 1"></div><figcaption class="caption">Dream / 2024-25</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Dream</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>100 x 70 cm</dd>
+              <dt>technique</dt><dd>pencil</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 2"></div><figcaption class="caption">We are not dying, we live this way / 2025</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>We are not dying, we live this way</dd>
+              <dt>year</dt><dd>2025</dd>
+              <dt>size</dt><dd>29 x 42 cm</dd>
+              <dt>technique</dt><dd>pencil</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 3"></div><figcaption class="caption">You’re feeling it wrong / 2024-25</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>You’re feeling it wrong <span class="rn">I</span>.</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>14.8 x 20 cm</dd>
+              <dt>technique</dt><dd>red pen</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>You’re feeling it wrong <span class="rn">II</span>.</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>14.8 x 20 cm</dd>
+              <dt>technique</dt><dd>red pen</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>You’re feeling it wrong <span class="rn">III</span>.</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>14.8 x 20 cm</dd>
+              <dt>technique</dt><dd>red pen</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>You’re feeling it wrong <span class="rn">IV</span>.</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>14.8 x 20 cm</dd>
+              <dt>technique</dt><dd>red pen</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>You’re feeling it wrong <span class="rn">V</span>.</dd>
+              <dt>year</dt><dd>2024-25</dd>
+              <dt>size</dt><dd>14.8 x 20 cm</dd>
+              <dt>technique</dt><dd>red pen</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 4"></div><figcaption class="caption">From <span class="rn">Terény</span>, <span class="rn">Hungary</span> / 2026</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>From <span class="rn">Terény</span>, <span class="rn">Hungary</span> <span class="rn">I</span>.</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd>21 x 19 cm</dd>
+              <dt>technique</dt><dd>charcoal on paper</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>From <span class="rn">Terény</span>, <span class="rn">Hungary</span> <span class="rn">II</span>.</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd>21 x 19 cm</dd>
+              <dt>technique</dt><dd>charcoal on paper</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>From <span class="rn">Terény</span>, <span class="rn">Hungary</span> <span class="rn">III</span>.</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd>21 x 19 cm</dd>
+              <dt>technique</dt><dd>charcoal on paper</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>From <span class="rn">Terény</span>, <span class="rn">Hungary</span> <span class="rn">IV</span>.</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd>21 x 19 cm</dd>
+              <dt>technique</dt><dd>charcoal on paper</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="graphics" aria-label="graphics">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 1"></div><figcaption class="caption">note on perfectionism <span class="rn">I-II</span> / 2024</figcaption>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 1"></div><figcaption class="caption">Notes on perfectionism <span class="rn">I-II</span> / 2024</figcaption>
           <div class="work" hidden>
             <!-- more photos of this work: add lines like  here -->
             <dl>
-              <dt>title</dt><dd>note on perfectionism <span class="rn">I</span></dd>
+              <dt>title</dt><dd>Notes on perfectionism <span class="rn">I</span></dd>
               <dt>year</dt><dd>2024</dd>
               <dt>size</dt><dd>14.8 x 21 cm</dd>
-              <dt>technique</dt><dd>perforated copper plate</dd>
+              <dt>technique</dt><dd>drilled through copper plate</dd>
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
             <dl>
-              <dt>title</dt><dd>note on perfectionism <span class="rn">II</span></dd>
+              <dt>title</dt><dd>Notes on perfectionism <span class="rn">II</span></dd>
               <dt>year</dt><dd>2024</dd>
               <dt>size</dt><dd>14.8 x 21 cm</dd>
-              <dt>technique</dt><dd>drypoint etching</dd>
-              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
-            </dl>
-          </div>
-        </figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 2"></div><figcaption class="caption">decomposition <span class="rn">I-II</span> / 2023</figcaption>
-          <div class="work" hidden>
-            <dl>
-              <dt>title</dt><dd>decomposition <span class="rn">I</span></dd>
-              <dt>year</dt><dd>2023</dd>
-              <dt>size</dt><dd>32 x 30 cm</dd>
-              <dt>technique</dt><dd>graphite</dd>
-              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
-            </dl>
-            <dl>
-              <dt>title</dt><dd>decomposition <span class="rn">II</span></dd>
-              <dt>year</dt><dd>to be added</dd>
-              <dt>size</dt><dd>to be added</dd>
               <dt>technique</dt><dd>etching</dd>
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
           </div>
         </figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 3"></div><figcaption class="caption">stations of pregnancy / 2023</figcaption>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 2"></div><figcaption class="caption">Putrefaction <span class="rn">I-II</span> / 2023</figcaption>
           <div class="work" hidden>
             <dl>
-              <dt>title</dt><dd>stations of pregnancy</dd>
+              <dt>title</dt><dd>Putrefaction <span class="rn">I</span></dd>
+              <dt>year</dt><dd>2023</dd>
+              <dt>size</dt><dd>32 x 30 cm</dd>
+              <dt>technique</dt><dd>graphite</dd>
+              <dt>about</dt><dd><span class="rn">I</span> aimed to reveal the unique beauty and intrigue inherent of the biological processes following death.</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>Putrefaction <span class="rn">II</span></dd>
+              <dt>year</dt><dd>to be added</dd>
+              <dt>size</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>etching</dd>
+              <dt>about</dt><dd><span class="rn">I</span> aimed to reveal the unique beauty and intrigue inherent of the biological processes following death.</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div>
+        </figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 3"></div><figcaption class="caption">Fear / 2024</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Fear</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>size</dt><dd>256 pieces, each 25 x 35 mm</dd>
+              <dt>technique</dt><dd>tracing paper, ink</dd>
+              <dt>about</dt><dd>In this work, <span class="rn">I</span> explored how people, whether strangers on the street or uncertain relationships, profoundly impact me. As motivating as another person can be, they can also induce fear and anxiety. This project served as a therapeutic endeavor for me over six months, resulting in 256 fictional portraits.<br><br>The work is the imprint of a self-reinforcing process. It was important to me that the people in the portraits be as impersonal as possible, devoid of any pleasant feeling or warmth; and by “removing” their eyes, <span class="rn">I</span> deprived them even of the possibility of conveying any positive emotion. They lack the essence of life.</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 4"></div><figcaption class="caption"><span class="rn">I</span> rather write / 2024</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd><span class="rn">I</span> rather write</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>size</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>ink on canvas</dd>
+              <dt>about</dt><dd>Writing as a means of expression has often appeared in my work: gesturally, as an imitation of automatic writing. By this <span class="rn">I</span> mean the method in which <span class="rn">I</span> kept the gesture of writing, but the script cannot be deciphered; it was merely a scribble imitating text, with its own system of signs.</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 5"></div><figcaption class="caption">Venatio et collectio / 2023</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Venatio et collectio <span class="rn">I</span>.</dd>
               <dt>year</dt><dd>2023</dd>
               <dt>size</dt><dd>to be added</dd>
-              <dt>technique</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>lithography (the stone itself)</dd>
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
-          </div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 4"></div><figcaption class="caption">fear / year</figcaption>
-          <div class="work" hidden>
             <dl>
-              <dt>title</dt><dd>fear</dd>
-              <dt>year</dt><dd>to be added</dd>
-              <dt>size</dt><dd>256 pieces, each 25 x 35 mm</dd>
-              <dt>technique</dt><dd>ink on tracing paper</dd>
+              <dt>title</dt><dd>Venatio et collectio <span class="rn">II</span>.</dd>
+              <dt>year</dt><dd>2023</dd>
+              <dt>size</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>lithography</dd>
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
           </div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 5"></div><figcaption class="caption">untitled / 2024</figcaption>
-          <div class="work" hidden>
-            <dl>
-              <dt>title</dt><dd>untitled</dd>
-              <dt>year</dt><dd>2024</dd>
-              <dt>size</dt><dd>50 x 50 cm</dd>
-              <dt>technique</dt><dd>ink on canvas</dd>
-              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
-            </dl>
-          </div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 6"></div><figcaption class="caption">body image disorder / 2022</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">work title / 2024</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">work title / 2024</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 6"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 9"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 10"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 11"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 12"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 13"></div><figcaption class="caption">work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 6"></div><figcaption class="caption">Body image disorder / 2022</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">Work title / 2024</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">Work title / 2024</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="mixed-media" aria-label="mixed media">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 1"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 2"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 3"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 4"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 5"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 6"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 7"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 8"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 9"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 10"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 11"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 12"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 13"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 14"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 15"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 16"></div><figcaption class="caption">work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 1"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 2"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 3"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 4"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="sculptures-and-installations" aria-label="sculptures and installations">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 1"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 2"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 3"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 4"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 5"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 6"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 7"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 8"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 9"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 10"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 11"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 12"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 13"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 14"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 15"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 16"></div><figcaption class="caption">work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 1"></div><figcaption class="caption">Wunderkummer / 2026</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Wunderkummer</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd class="size-row"><span>203 x 160 cm</span><a class="more-btn" href="#diploma-wunderkummer"><svg class="star" viewBox="0 0 20 20" width="10" height="10" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="10.00,0.00 12.08,5.68 17.82,3.77 14.68,8.93 19.75,12.23 13.75,12.99 14.34,19.01 10.00,14.80 5.66,19.01 6.25,12.99 0.25,12.23 5.32,8.93 2.18,3.77 7.92,5.68"/></svg> MORE ABOUT MY DIPLOMA WORK <svg class="star" viewBox="0 0 20 20" width="10" height="10" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="10.00,0.00 12.08,5.68 17.82,3.77 14.68,8.93 19.75,12.23 13.75,12.99 14.34,19.01 10.00,14.80 5.66,19.01 6.25,12.99 0.25,12.23 5.32,8.93 2.18,3.77 7.92,5.68"/></svg></a></dd>
+              <dt>technique</dt><dd>to be added</dd>
+              <dt>about</dt><dd>diploma work</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>Wunderkummer / Inventory Book</dd>
+              <dt>year</dt><dd>2026</dd>
+              <dt>size</dt><dd class="size-row"><span>to be added</span><a class="more-btn" href="#diploma-wunderkummer"><svg class="star" viewBox="0 0 20 20" width="10" height="10" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="10.00,0.00 12.08,5.68 17.82,3.77 14.68,8.93 19.75,12.23 13.75,12.99 14.34,19.01 10.00,14.80 5.66,19.01 6.25,12.99 0.25,12.23 5.32,8.93 2.18,3.77 7.92,5.68"/></svg> MORE ABOUT MY DIPLOMA WORK <svg class="star" viewBox="0 0 20 20" width="10" height="10" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="10.00,0.00 12.08,5.68 17.82,3.77 14.68,8.93 19.75,12.23 13.75,12.99 14.34,19.01 10.00,14.80 5.66,19.01 6.25,12.99 0.25,12.23 5.32,8.93 2.18,3.77 7.92,5.68"/></svg></a></dd>
+              <dt>technique</dt><dd>to be added</dd>
+              <dt>about</dt><dd>diploma work</dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 2"></div><figcaption class="caption">Environmental Study / 2024</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Environmental Study</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>technique</dt><dd>20 tracing paper pouches, found notes</dd>
+              <dt>about</dt><dd>Wherever <span class="rn">I</span> go, <span class="rn">I</span> look for something that might be important to me, something <span class="rn">I</span> can imbue with new meaning, something <span class="rn">I</span> can attach memories to, or simply something <span class="rn">I</span> can consider mine from now on. This happened with the stones on the beach, or with the notes, love letters, and shopping lists in the city. <span class="rn">I</span> contrast the natural with the urban, while placing them on the same platform through collecting.</dd>
+              <dt>exhibition</dt><dd>Final exhibition of academic year 2023-24 at <span class="rn">HUFA</span></dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>Environmental Study</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>technique</dt><dd>20 tracing paper pouches, found notes</dd>
+              <dt>about</dt><dd>Wherever <span class="rn">I</span> go, <span class="rn">I</span> look for something that might be important to me, something <span class="rn">I</span> can imbue with new meaning, something <span class="rn">I</span> can attach memories to, or simply something <span class="rn">I</span> can consider mine from now on. This happened with the stones on the beach, or with the notes, love letters, and shopping lists in the city. <span class="rn">I</span> contrast the natural with the urban, while placing them on the same platform through collecting.</dd>
+              <dt>exhibition</dt><dd>Final exhibition of academic year 2023-24 at <span class="rn">HUFA</span></dd>
+              <dt>availability</dt><dd>reproductions (prints) available on request</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 3"></div><figcaption class="caption">Saját szoba / 2023</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd><span class="rn">Saját szoba</span></dd>
+              <dt>year</dt><dd>2023</dd>
+              <dt>technique</dt><dd>42 photos (<span class="rn">iPhone</span> 13), notes on tape</dd>
+              <dt>about</dt><dd>My work <span class="rn">Saját szoba</span> (<span class="rn">A Room of One’s Own</span>) is a retrospective processing of my <span class="rn">Erasmus</span> semester in <span class="rn"><span class="rn">Italy</span></span>, more specifically a documentation of the room <span class="rn">I</span> rented there. <span class="rn">I</span> named the work after <span class="rn">Virginia Woolf</span>’s book <span class="rn">A Room of One’s Own</span>, which played a defining role in my relationship with feminism. In it, <span class="rn">Woolf</span> writes about what a woman needs in order to be able to write: money and a room of her own. The pictures are in chronological order, and the texts beneath them are sentences <span class="rn">I</span> underlined while reading. There was therefore no direct connection between text and image, yet chance often brought them into parallel, so that they appeared to complement each other, while elsewhere one endowed the other with additional meaning. In this work <span class="rn">I</span> emphasise the importance of “making a home”, which can take many forms; for me it was often the freedom that untidiness offered. There is a space that <span class="rn">I</span> shape as <span class="rn">I</span> like, because no one sees it, and this sense of safety, which <span class="rn">I</span> created by leaving behind the patterns <span class="rn">I</span> had learned, made it possible for me to feel truly at home for the first time in my life.</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 4"></div><figcaption class="caption">Kipakolás / 2024</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Kipakolás</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>about</dt><dd>At the centre of my work <span class="rn">Kipakolás</span> are remembrance and an attempt to preserve a period of time. The work was realised at the <span class="rn">Kipakolás</span> of the 2023-24 academic year, which is what the end-of-year exhibition at the university is called. <span class="rn">I</span> emphasise the role of my corner within the studio, which served as a kind of shelter, or more precisely, <span class="rn">I</span> turned it into one by “decorating” it and using it as a living timeline. This work symbolises the end point of a process, and the period before letting go.</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd>Kipakolás</dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>about</dt><dd>At the centre of my work <span class="rn">Kipakolás</span> are remembrance and an attempt to preserve a period of time. The work was realised at the <span class="rn">Kipakolás</span> of the 2023-24 academic year, which is what the end-of-year exhibition at the university is called. <span class="rn">I</span> emphasise the role of my corner within the studio, which served as a kind of shelter, or more precisely, <span class="rn">I</span> turned it into one by “decorating” it and using it as a living timeline. This work symbolises the end point of a process, and the period before letting go.</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd><span class="rn">Tools / Kipakolás</span></dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>technique</dt><dd>natural materials (self made paints from clay, mud, stone etc.)</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+            <dl>
+              <dt>title</dt><dd><span class="rn">Tools / Kipakolás</span></dd>
+              <dt>year</dt><dd>2024</dd>
+              <dt>technique</dt><dd>natural materials (self made paints from clay, mud, stone etc.)</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 5"></div><figcaption class="caption">Portrait / 2025</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Portrait</dd>
+              <dt>year</dt><dd>2025</dd>
+              <dt>size</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>plaster relief</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 6"></div><figcaption class="caption">Untitled / 2025</figcaption>
+          <div class="work" hidden>
+            <dl>
+              <dt>title</dt><dd>Untitled</dd>
+              <dt>year</dt><dd>2025</dd>
+              <dt>size</dt><dd>to be added</dd>
+              <dt>technique</dt><dd>clay relief</dd>
+              <dt>availability</dt><dd>not for sale</dd>
+            </dl>
+          </div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="diary" aria-label="diary">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 1"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 2"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 3"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 4"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 5"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 6"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 7"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 8"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 9"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 10"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 11"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 12"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 13"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 14"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 15"></div><figcaption class="caption">work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 16"></div><figcaption class="caption">work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 1"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 2"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 3"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 4"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
     <section id="about-me" class="info" aria-label="about me">
-      <h2>about me</h2>
       <!-- ABOUT ME: replace the line below with your text -->
-      <p class="wk-text">text about me will be added here.</p>
+      <img class="about-photo" src="data:image/webp;base64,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" alt="Black and white photo on a phone screen: a person in a studio reaching a hand towards the camera">
+      <div class="studies">
+        <p>I am <span class="name about-name">BEATRIX SZÉCHENYI</span> (2000), born and raised in Budapest, Hungary, currently living in the region of Marche in Italy.</p>
+        <p>In my university years I was mainly working in the field of experimental graphics, but manual craftsmanship always played a prominent role in my work.</p>
+        <p>I am interested in automatic art and prefer to start my work intuitively, building upon it as I go. The sources of my inspiration are everyday life, collecting, the exploration of micro-worlds, and self-observation and analysis. I express myself through playful creation based on free associations, repetition. I consider myself as an experimental person, my activities are diverse, and in most cases, I communicate through small-scale images and objects.</p>
+        <p>In my graphic work, I often step into the spatial realm and think in terms of installations. It has always been crucial for me to create beyond the limitations of two-dimensional art, exploring the dynamic possibilities of three-dimensional forms.</p>
+      </div>
+      <div class="studies">
+        <p>Studies:</p>
+        <p>2019 – Graduated from Kölcsey Ferenc High School / Budapest, Hungary</p>
+        <p>2019–2021 – Completed a vocational graphic design training programme (OKJ) at Forrai Methodist High School / Budapest, Hungary</p>
+        <p>2021 – Admitted to the MA programme in Graphic Design at the Hungarian University of Fine Arts (HUFA).</p>
+        <p>2022 – Continued my studies at HUFA, specialising in Printmaking.</p>
+        <p>2024–2025 – Participated in the Erasmus+ exchange programme at the Academy of Fine Arts in Macerata, Italy, studying in the Sculpture Department.</p>
+        <p>2026 – Graduated from the Hungarian University of Fine Arts (HUFA).</p>
+      </div>
     </section>
 
     <section id="projects" class="info" aria-label="projects">
@@ -394,8 +611,8 @@
       <h2 class="wk-one">Seller &amp; Széchenyi / Artist duo</h2>
       <!-- TEXT: you can edit the paragraphs below -->
       <p class="wk-body">A shared artistic collaboration based on friendship. So far our repertoire includes organising exhibitions, curatorial work, craft fairs, organising and running events, as well as hosting parties and gatherings.</p>
-      <p class="wk-body">Our joint exhibitions so far: the exhibition <em>I Am Your Servant, You Are My Servant</em> (“Szolgád vagyok szolgám vagy”), organised at the Turbina Cultural Centre in 2023, and the 2026 exhibition <em>This Is Why We All Came</em> (“Mi mind ezért jöttünk”), where we also took on the curatorial role. The exhibition was featured in the printed May–June 2026 issue of the magazine Új Művészet.</p>
-      <p class="wk-body">We always upload our current projects to our <a class="wk-link" href="https://www.facebook.com/selleresszechenyi/photos?locale=hu_HU" target="_blank" rel="noopener">facebook page</a>.</p>
+      <p class="wk-body">Our joint exhibitions so far: the exhibition <em>I Am Your Servant, You Are My Servant</em> (“Szolgád vagyok szolgám vagy”), organised at the <span class="rn">Turbina Cultural Centre</span> in 2023, and the 2026 exhibition <em>This Is Why We All Came</em> (“Mi mind ezért jöttünk”), where we also took on the curatorial role. The exhibition was featured in the printed May–June 2026 issue of the magazine <span class="rn">Új Művészet</span>.</p>
+      <p class="wk-body">We always upload our current projects to our <a class="wk-link" href="https://www.facebook.com/selleresszechenyi/photos?locale=hu_HU" target="_blank" rel="noopener"><span class="rn">Facebook</span> page</a>.</p>
       <div class="g">
         <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 1"></div></figure>
         <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 2"></div></figure>
@@ -409,13 +626,13 @@
     <section id="workshops" class="info" aria-label="workshops">
       <h2>workshops</h2>
       <ul class="wk-list">
-        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></span></a></li>
-        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></span></a></li>
+        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
+        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
       </ul>
     </section>
 
     <section id="workshop-draw-like-a-kid" class="info" aria-label="Draw like a kid! La cicogna triste, Macerata, Italy">
-      <h2 class="wk-one">Draw like a kid! / La cicogna triste, Macerata, Italy</h2>
+      <h2 class="wk-one">Draw like a kid! / La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
       <p class="wk-lead">a few lines about this workshop will be added here.</p>
       <div class="wk-session">
@@ -457,7 +674,7 @@
     </section>
 
     <section id="workshop-sketchbook-making" class="info" aria-label="Sketchbook making La cicogna triste, Macerata, Italy">
-      <h2 class="wk-head"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, Macerata, Italy</span></h2>
+      <h2 class="wk-head"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
       <p class="wk-text">a few lines about this workshop will be added here.</p>
       <div class="g">
@@ -468,6 +685,21 @@
         <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 5"></div></figure>
         <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 6"></div></figure>
       </div>
+    </section>
+
+    <section id="diploma-wunderkummer" class="info" aria-label="Wunderkummer, diploma work">
+      <h2 class="wk-one">Wunderkummer / Diploma work</h2>
+      <!-- TEXT: write about the diploma work here -->
+      <p class="wk-body">text to be added</p>
+      <div class="g">
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 1"></div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 2"></div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 3"></div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 4"></div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 5"></div></figure>
+        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 6"></div></figure>
+      </div>
+      <p class="wk-body"><a class="wk-link back-link" href="#sculptures-and-installations">← back to sculptures and installations</a></p>
     </section>
 
     <section id="contact" class="info" aria-label="contact">
@@ -496,7 +728,7 @@
   <div class="work" hidden>
     <img src="second-photo.jpg" alt="short description">
     <dl>
-      <dt>title</dt><dd>title here</dd>
+      <dt>title</dt><dd>Title here</dd>
       <dt>year</dt><dd>2024</dd>
       <dt>size</dt><dd>00 x 00 cm</dd>
       <dt>technique</dt><dd>technique here</dd>
@@ -509,7 +741,10 @@
    the first list is shown with the first photo, the second list with the second photo.)
 -->
 <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="work details" hidden>
-  <button type="button" class="v-btn v-close" aria-label="close">x</button>
+  <div class="v-head">
+    <span class="v-name">Beatrix Széchenyi</span>
+    <button type="button" class="v-btn v-close" aria-label="close">x</button>
+  </div>
   <div class="v-body">
     <div class="v-media">
       <img class="v-img" alt="">
@@ -539,7 +774,7 @@
       if (!found) id = tabs[0].id; /* the site opens on the first menu item */
       tabs.forEach(function (t) { t.hidden = (t.id !== id); });
       links.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + id || (a.getAttribute('href') === '#workshops' && id.indexOf('workshop-') === 0) || (a.getAttribute('href') === '#projects' && id.indexOf('project-') === 0);
+        var on = a.getAttribute('href') === '#' + id || (a.getAttribute('href') === '#workshops' && id.indexOf('workshop-') === 0) || (a.getAttribute('href') === '#projects' && id.indexOf('project-') === 0) || (a.getAttribute('href') === '#sculptures-and-installations' && id.indexOf('diploma-') === 0);
         a.classList.toggle('active', on);
         if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
         if (on && last !== a && a.parentNode.classList.contains('cats')) { last = a; a.parentNode.scrollLeft = a.offsetLeft - 20; } /* keep visible on phones */
@@ -552,6 +787,14 @@
         e.preventDefault();
         show(a.getAttribute('href').slice(1), true);
       });
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.more-btn, a.back-link');
+      if (!a) return;
+      e.preventDefault();
+      var viewer = document.getElementById('viewer');
+      if (!viewer.hidden) viewer.querySelector('.v-close').click();
+      show(a.getAttribute('href').slice(1), true);
     });
     window.addEventListener('hashchange', function () {
       var id = location.hash.slice(1);
@@ -625,7 +868,7 @@
       if (opener) { opener.focus(); }
     }
     function step(d) { if (slides.length > 1) { idx = (idx + d + slides.length) % slides.length; render(); } }
-    document.querySelectorAll('[id^="workshop-"] .item, [id^="project-"] .item').forEach(function (fig) { fig.setAttribute('data-plain', '1'); });
+    document.querySelectorAll('[id^="workshop-"] .item, [id^="project-"] .item, [id^="diploma-"] .item').forEach(function (fig) { fig.setAttribute('data-plain', '1'); });
     document.querySelectorAll('.item:not([data-plain])').forEach(function (fig) {
       /* every item can be opened, also the ones that have no photo yet */
       var ph = fig.querySelector('.ph');
@@ -646,7 +889,7 @@
       idx = start;
       render(); showViewer();
     }
-    document.querySelectorAll('[id^="workshop-"], [id^="project-"]').forEach(function (sec) {
+    document.querySelectorAll('[id^="workshop-"], [id^="project-"], [id^="diploma-"]').forEach(function (sec) {
       var sessions = Array.prototype.slice.call(sec.querySelectorAll('.wk-session'));
       var groups = sessions.length ? sessions : [sec.querySelector('.g')];
       groups.forEach(function (grp) {
