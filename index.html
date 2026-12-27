@@ -269,6 +269,9 @@
   @media (max-width:340px) { .top { font-size:10px; } }
   .wk-img img { display:block; width:100%; height:100%; object-fit:cover; }
   .wk-img { overflow:hidden; }
+  /* Seller & Széchenyi: the first picture is one large square beside the text, shown whole-frame without zoom */
+  #project-seller-and-szechenyi .g .item:first-child { grid-column:1 / -1; }
+  #project-seller-and-szechenyi .g .item:first-child img { transform:none; }
 </style>
 </head>
 <body>
@@ -685,7 +688,7 @@
     <section id="projects" class="info" aria-label="projects">
       <h2>projects</h2>
       <ul class="wk-list">
-        <li><a class="wk-item" href="#project-seller-and-szechenyi"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Seller &amp; Széchenyi</span><span class="wk-t2">Artist and curator duo</span></span></a></li>
+        <li><a class="wk-item" href="#project-seller-and-szechenyi"><span class="wk-img"><img src="sellers.jpg" alt="Seller &amp; Széchenyi"></span><span class="wk-title"><span class="wk-t1">Seller &amp; Széchenyi</span><span class="wk-t2">Artist and curator duo</span></span></a></li>
         <li><a class="wk-item" href="#project-ink-from-wine"><span class="wk-img"><img src="ink0.jpg" alt="ink from wine"></span><span class="wk-title"><span class="wk-t1">Ink from wine</span></span></a></li>
         <li><a class="wk-item" href="#workshops"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Workshops</span></span></a></li>
         <li><a class="wk-item" href="#markets"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Markets</span></span></a></li>
@@ -701,7 +704,7 @@
       <p class="wk-body">We always upload our current projects to our <a class="wk-link" href="https://www.facebook.com/selleresszechenyi/photos?locale=hu_HU" target="_blank" rel="noopener"><span class="rn">Facebook</span> page</a>.</p>
       </div>
       <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 1"></div>
+        <figure class="item"><div class="ph"><img src="sellers.jpg" alt="Seller &amp; Széchenyi"></div>
           <!-- PICTURE TEXT: write what is in this picture -->
           <figcaption class="pic-text">picture description</figcaption></figure>
         <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 2"></div>
