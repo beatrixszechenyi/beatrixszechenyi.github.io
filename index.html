@@ -289,6 +289,32 @@
   @media (min-width:701px) { .hero .mark { margin-right:calc(54px - clamp(36px,4.5vw,62px) * .33); transform:translateY(-36px) scale(1.7); } }
   @media (max-width:700px) { .hero .mark { margin-right:calc(40px - clamp(36px,4.5vw,62px) * .36); transform:translateY(-10px) scale(1.45); } }
   @media (max-width:700px) { .hero { gap:0; } .hero .name { white-space:nowrap; flex:0 0 auto; } .hero .mark { flex:0 0 auto; } }
+  /* category galleries: straight rows, four pictures per row (two on phones) */
+  #drawings .g, #graphics .g, #mixed-media .g, #sculptures-and-installations .g, #diary .g { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(40px,5vw,72px) clamp(14px,2vw,32px); }
+  #drawings .g .item:nth-child(n), #graphics .g .item:nth-child(n), #mixed-media .g .item:nth-child(n), #sculptures-and-installations .g .item:nth-child(n), #diary .g .item:nth-child(n) { grid-column:auto; margin-top:0; }
+  @media (max-width:700px) { #drawings .g, #graphics .g, #mixed-media .g, #sculptures-and-installations .g, #diary .g { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 12px; } }
+  /* This Is Why We All Came: poster left of the text, two pictures side by side below; whole pictures, not cropped or zoomed */
+  #project-ex-came .g .ph { aspect-ratio:auto; height:auto; }
+  #project-ex-came .g .ph img { position:static; display:block; width:100%; height:auto; transform:none; }
+  @media (min-width:701px) {
+    #project-ex-came:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:32px; }
+    #project-ex-came:not([hidden]) { display:grid; column-gap:var(--gap); align-items:start; }
+    #project-ex-came .wk-one { grid-column:1 / -1; }
+    #project-ex-came .g { display:contents; }
+    #project-ex-came .g .item:nth-child(n) { margin:0; }
+    #project-ex-came .ink-text { grid-column:2; grid-row:2; }
+    #project-ex-came .g .item:nth-child(1) { grid-column:1; grid-row:2; }
+    #project-ex-came .g .item:nth-child(2) { grid-column:1; grid-row:3; }
+    #project-ex-came .g .item:nth-child(3) { grid-column:2; grid-row:3; }
+  }
+  /* This Is Why We All Came on phones: large poster, the two pictures side by side below */
+  @media (max-width:700px) {
+    #project-ex-came .g { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    #project-ex-came .g .item:nth-child(n) { grid-column:auto; margin:0; }
+    #project-ex-came .g .item:nth-child(1) { grid-column:1 / -1; }
+  }
+  /* workshop photos: not zoomed in */
+  .wk-row .ph img { transform:none; }
 </style>
 </head>
 <body>
@@ -441,18 +467,6 @@
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
           </div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="drawings – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
@@ -520,7 +534,7 @@
               <dt>availability</dt><dd>reproductions (prints) available on request</dd>
             </dl>
           </div></figure>
-        <figure class="item"><div class="ph"><img src="írás.png" alt="I rather write" loading="lazy"></div><figcaption class="caption"><span class="rn">I</span> rather write / 2024</figcaption>
+        <figure class="item"><div class="ph"><img src="iras.png" alt="I rather write" loading="lazy"></div><figcaption class="caption"><span class="rn">I</span> rather write / 2024</figcaption>
           <div class="work" hidden>
             <dl>
               <dt>title</dt><dd><span class="rn">I</span> rather write</dd>
@@ -543,37 +557,11 @@
             
           </div></figure>
         <figure class="item"><div class="ph"><img src="grafika8.jpg" alt="Body image disorder" loading="lazy"></div><figcaption class="caption">Body image disorder / 2022</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">Work title / 2024</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">Work title / 2024</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="graphics – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="mixed-media" aria-label="mixed media">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 1"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 2"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 3"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 4"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="mixed media – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
@@ -674,37 +662,11 @@
               <dt>availability</dt><dd>not for sale</dd>
             </dl>
           </div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sculptures and installations – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
   <section id="diary" aria-label="diary">
     <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 1"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 2"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 3"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 4"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 5"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 6"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 7"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 8"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 9"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 10"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 11"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 12"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 13"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 14"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 15"></div><figcaption class="caption">Work title / year</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="diary – image placeholder 16"></div><figcaption class="caption">Work title / year</figcaption></figure>
     </div>
   </section>
 
@@ -755,21 +717,6 @@
         <figure class="item"><div class="ph"><img src="sellees.jpg" alt="Seller &amp; Széchenyi"></div>
           <!-- PICTURE TEXT: write what is in this picture -->
           <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 2"></div>
-          <!-- PICTURE TEXT: write what is in this picture -->
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 3"></div>
-          <!-- PICTURE TEXT: write what is in this picture -->
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 4"></div>
-          <!-- PICTURE TEXT: write what is in this picture -->
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 5"></div>
-          <!-- PICTURE TEXT: write what is in this picture -->
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="seller and széchenyi – image placeholder 6"></div>
-          <!-- PICTURE TEXT: write what is in this picture -->
-          <figcaption class="pic-text">picture description</figcaption></figure>
       </div>
     </section>
 
@@ -784,18 +731,13 @@
         <p class="wk-body"><a class="wk-link back-link" href="#project-seller-and-szechenyi">← back to Seller &amp; Széchenyi</a></p>
       </div>
       <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 1"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 2"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 3"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 4"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 5"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="I Am Your Servant, You Are My Servant – image placeholder 6"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
+        <figure class="item"><div class="ph"><img src="szolga2.jpg" alt="I Am Your Servant, You Are My Servant – picture 1" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="szolga3.jpg" alt="I Am Your Servant, You Are My Servant – picture 2" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="szolga4.jpeg" alt="I Am Your Servant, You Are My Servant – picture 3" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="szolga5.jpeg" alt="I Am Your Servant, You Are My Servant – picture 4" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="szolga6.jpg" alt="I Am Your Servant, You Are My Servant – picture 5" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="475833893_566089206431642_2991829114543065770_n.jpg" alt="I Am Your Servant, You Are My Servant – picture 6" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="476004593_566089199764976_4871377654759024161_n.jpg" alt="I Am Your Servant, You Are My Servant – picture 7" loading="lazy"></div></figure>
       </div>
     </section>
 
@@ -814,18 +756,9 @@
         <p class="wk-body"><a class="wk-link back-link" href="#project-seller-and-szechenyi">← back to Seller &amp; Széchenyi</a></p>
       </div>
       <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 1"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 2"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 3"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 4"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 5"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="This Is Why We All Came – image placeholder 6"></div>
-          <figcaption class="pic-text">picture description</figcaption></figure>
+        <figure class="item"><div class="ph"><img src="plakat.png" alt="This Is Why We All Came – poster" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="turbo.png" alt="This Is Why We All Came – picture 1" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="turbo1.jpg" alt="This Is Why We All Came – picture 2" loading="lazy"></div></figure>
       </div>
     </section>
 
@@ -881,7 +814,7 @@
     <section id="workshops" class="info" aria-label="workshops">
       <h2>workshops</h2>
       <ul class="wk-list">
-        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
+        <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img"><img src="workshop01.png" alt="Draw like a kid!" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
         <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
       </ul>
     </section>
@@ -900,16 +833,16 @@
         <!-- SESSION TEXT: replace the line below with two lines about this session -->
         <p class="wk-sd" style="text-transform:none; max-width:640px">The first day focuses on group activities to feel more comfortable around art tools and drawing. This day is about playing with simple tasks but more spectacular results.</p>
         <div class="wk-row">
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 1"></div>
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 2"></div>
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 3"></div>
+          <div class="ph"><img src="IMG_2431.JPG" alt="draw like a kid I. – picture 1" loading="lazy"></div>
+          <div class="ph"><img src="IMG_2444.JPG" alt="draw like a kid I. – picture 2" loading="lazy"></div>
+          <div class="ph"><img src="IMG_2449.JPG" alt="draw like a kid I. – picture 3" loading="lazy"></div>
         </div>
         <div class="wk-more">
           <div class="wk-extra" hidden>
           <div class="wk-row">
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 4"></div>
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 5"></div>
-          <div class="ph" role="img" aria-label="draw like a kid I. – image placeholder 6"></div>
+          <div class="ph"><img src="IMG_2490.jpg" alt="draw like a kid I. – picture 4" loading="lazy"></div>
+          <div class="ph"><img src="IMG_2496.jpg" alt="draw like a kid I. – picture 5" loading="lazy"></div>
+          <div class="ph"><img src="IMG_2497.jpg" alt="draw like a kid I. – picture 6" loading="lazy"></div>
           </div>
           </div>
           <button type="button" class="wk-toggle" aria-expanded="false"><span class="s-more">show more</span><span class="s-less">show less</span></button>
@@ -942,12 +875,6 @@
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
       <p class="wk-text">a few lines about this workshop will be added here.</p>
       <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 1"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 2"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 3"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 4"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 5"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="sketchbook making – image placeholder 6"></div></figure>
       </div>
     </section>
 
@@ -956,12 +883,6 @@
       <!-- TEXT: write about the diploma work here -->
       <p class="wk-body">text to be added</p>
       <div class="g">
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 1"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 2"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 3"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 4"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 5"></div></figure>
-        <figure class="item"><div class="ph" role="img" aria-label="wunderkummer – image placeholder 6"></div></figure>
       </div>
       <p class="wk-body"><a class="wk-link back-link" href="#sculptures-and-installations">← back to sculptures and installations</a></p>
     </section>
