@@ -710,7 +710,7 @@
         <li><a class="wk-item" href="#project-seller-and-szechenyi"><span class="wk-img"><img src="sellees.jpg" alt="Seller &amp; Széchenyi"></span><span class="wk-title"><span class="wk-t1">Seller &amp; Széchenyi</span><span class="wk-t2">Artist and curator duo</span></span></a></li>
         <li><a class="wk-item" href="#project-ink-from-wine"><span class="wk-img"><img src="ink0.JPG" alt="ink from wine"></span><span class="wk-title"><span class="wk-t1">Ink from wine</span></span></a></li>
         <li><a class="wk-item" href="#workshops"><span class="wk-img"><img src="IMG_4035.jpg" alt="Workshops" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Workshops</span></span></a></li>
-        <li><a class="wk-item" href="#markets"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Markets</span></span></a></li>
+        <li><a class="wk-item" href="#markets"><span class="wk-img"><img src="IMG_3658.JPG" alt="Markets" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Markets</span></span></a></li>
       </ul>
     </section>
 
@@ -726,6 +726,17 @@
         <figure class="item"><div class="ph"><img src="sellees.jpg" alt="Seller &amp; Széchenyi"></div>
           <!-- PICTURE TEXT: write what is in this picture -->
           <figcaption class="pic-text">picture description</figcaption></figure>
+        <figure class="item"><div class="ph"><img src="IMG_8783.JPG" alt="Seller &amp; Széchenyi – picture 2" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_8225.JPG" alt="Seller &amp; Széchenyi – picture 3" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="5EDA40EB-DE41-4254-AAA3-84F59AEC245D.jpg" alt="Seller &amp; Széchenyi – picture 4" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_8204.jpg" alt="Seller &amp; Széchenyi – picture 5" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_7770%202.JPG" alt="Seller &amp; Széchenyi – picture 6" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_8220.JPG" alt="Seller &amp; Széchenyi – picture 7" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_6739.JPG" alt="Seller &amp; Széchenyi – picture 8" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_1795.jpg" alt="Seller &amp; Széchenyi – picture 9" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_3464.jpg" alt="Seller &amp; Széchenyi – picture 10" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_3461.jpg" alt="Seller &amp; Széchenyi – picture 11" loading="lazy"></div></figure>
+        <figure class="item"><div class="ph"><img src="IMG_2090.jpg" alt="Seller &amp; Széchenyi – picture 12" loading="lazy"></div></figure>
       </div>
     </section>
 
@@ -913,6 +924,15 @@
       <p class="wk-body">2025. Manyi x Képző Art Fair – <a class="wk-link" href="https://www.facebook.com/manyihaz" target="_blank" rel="noopener">MANYI – Kulturális Műhely</a> (cultural centre), Budapest, Hungary</p>
       <p class="wk-body">2025. <a class="wk-link" href="https://www.facebook.com/events/1396895385412235" target="_blank" rel="noopener">PICI PIAC NAGY PIAC Holiday Art Fair</a> – Pici Bar, Budapest, Hungary (organised by me)</p>
       <p class="wk-body">2026. <a class="wk-link" href="https://www.instagram.com/manoamano.handmade/" target="_blank" rel="noopener">MANO A MANO – piccolo festival del handmade</a> – Macerata, Italy</p>
+      <div class="g wk-row">
+        <div class="ph"><img src="IMG_1782.JPG" alt="markets – picture 1" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4929.JPG" alt="markets – picture 2" loading="lazy"></div>
+        <div class="ph"><img src="IMG_7770.JPG" alt="markets – picture 3" loading="lazy"></div>
+        <div class="ph"><img src="IMG_3651.JPG" alt="markets – picture 4" loading="lazy"></div>
+        <div class="ph"><img src="IMG_3658.JPG" alt="markets – picture 5" loading="lazy"></div>
+        <div class="ph"><img src="IMG_3652.JPG" alt="markets – picture 6" loading="lazy"></div>
+        <div class="ph"><img src="IMG_3687.JPG" alt="markets – picture 7" loading="lazy"></div>
+      </div>
     </section>
 
     <section id="contact" class="info" aria-label="contact">
@@ -1121,7 +1141,7 @@
       idx = start;
       render(); showViewer();
     }
-    document.querySelectorAll('[id^="workshop-"], [id^="project-"], [id^="diploma-"]').forEach(function (sec) {
+    document.querySelectorAll('[id^="workshop-"], [id^="project-"], [id^="diploma-"], #markets').forEach(function (sec) {
       var sessions = Array.prototype.slice.call(sec.querySelectorAll('.wk-session'));
       var groups = sessions.length ? sessions : [sec.querySelector('.g')];
       groups.forEach(function (grp) {
