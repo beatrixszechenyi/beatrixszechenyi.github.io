@@ -315,6 +315,15 @@
   }
   /* workshop photos: not zoomed in */
   .wk-row .ph img { transform:none; }
+  .wk-cover { display:block; width:100%; height:auto; margin:0 0 24px; }
+  /* Draw like a kid: picture on the left, description beside it */
+  @media (min-width:701px) {
+    #workshop-draw-like-a-kid .wk-about, #workshop-sketchbook-making .wk-about { display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); grid-template-rows:repeat(3,auto) 1fr; column-gap:clamp(24px,3.4vw,48px); align-items:start; }
+    #workshop-draw-like-a-kid .wk-about > p, #workshop-sketchbook-making .wk-about > p { grid-column:2; }
+    #workshop-draw-like-a-kid .wk-about .wk-cover, #workshop-sketchbook-making .wk-about .wk-cover { grid-column:1; grid-row:1 / -1; margin:0; }
+    #workshop-draw-like-a-kid .wk-about p.wk-sub, #workshop-sketchbook-making .wk-about p.wk-sub { text-align:left; }
+  }
+  #workshop-sketchbook-making .g.wk-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.4vw,16px); }
 </style>
 </head>
 <body>
@@ -700,7 +709,7 @@
       <ul class="wk-list">
         <li><a class="wk-item" href="#project-seller-and-szechenyi"><span class="wk-img"><img src="sellees.jpg" alt="Seller &amp; Széchenyi"></span><span class="wk-title"><span class="wk-t1">Seller &amp; Széchenyi</span><span class="wk-t2">Artist and curator duo</span></span></a></li>
         <li><a class="wk-item" href="#project-ink-from-wine"><span class="wk-img"><img src="ink0.JPG" alt="ink from wine"></span><span class="wk-title"><span class="wk-t1">Ink from wine</span></span></a></li>
-        <li><a class="wk-item" href="#workshops"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Workshops</span></span></a></li>
+        <li><a class="wk-item" href="#workshops"><span class="wk-img"><img src="IMG_4035.jpg" alt="Workshops" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Workshops</span></span></a></li>
         <li><a class="wk-item" href="#markets"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Markets</span></span></a></li>
       </ul>
     </section>
@@ -815,7 +824,7 @@
       <h2>workshops</h2>
       <ul class="wk-list">
         <li><a class="wk-item" href="#workshop-draw-like-a-kid"><span class="wk-img"><img src="workshop01.png" alt="Draw like a kid!" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Draw like a kid!</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
-        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img" role="img" aria-label="image placeholder"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
+        <li><a class="wk-item" href="#workshop-sketchbook-making"><span class="wk-img"><img src="yoooooo.png" alt="Sketchbook making" loading="lazy"></span><span class="wk-title"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></span></a></li>
       </ul>
     </section>
 
@@ -823,6 +832,7 @@
       <h2 class="wk-one">Draw like a kid! / La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
       <div class="wk-about">
+        <img class="wk-cover" src="workshop01.png" alt="Draw like a kid!">
         <p class="wk-sub">Workshop for people who “can not” draw</p>
         <p>Every kid can draw, but then we grew up and lost that freedom of creativity we were born with. We lost it because of the school system, because they start to mark our ideas, so we start to see art as a product and not as a tool for self-expression and fun! And because of marks we start to compare ourselves with others.</p>
         <p>My goal with this workshop is to give back a bit of the power that creating with hands can give a person, and the power of creating together as companions, as people who can share their ideas from different angles, without being judged and without caring about the results, focusing on the process!</p>
@@ -873,8 +883,18 @@
     <section id="workshop-sketchbook-making" class="info" aria-label="Sketchbook making La cicogna triste, Macerata, Italy">
       <h2 class="wk-head"><span class="wk-t1">Sketchbook making</span><span class="wk-t2">La cicogna triste, <span class="rn">Macerata</span>, <span class="rn">Italy</span></span></h2>
       <!-- DESCRIPTION: replace the line below with a few lines about this workshop -->
-      <p class="wk-text">a few lines about this workshop will be added here.</p>
-      <div class="g">
+      <div class="wk-about">
+        <img class="wk-cover" src="yoooooo.png" alt="Sketchbook making">
+        <p>a few lines about this workshop will be added here.</p>
+      </div>
+      <div class="g wk-row">
+        <div class="ph"><img src="57A9CD1D-9353-4259-866C-938AC4F322A1.jpg" alt="sketchbook making – picture 1" loading="lazy"></div>
+        <div class="ph"><img src="IMG_3851.jpg" alt="sketchbook making – picture 2" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4029.JPG" alt="sketchbook making – picture 3" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4033.jpg" alt="sketchbook making – picture 4" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4034.jpg" alt="sketchbook making – picture 5" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4035.jpg" alt="sketchbook making – picture 6" loading="lazy"></div>
+        <div class="ph"><img src="IMG_4036.jpg" alt="sketchbook making – picture 7" loading="lazy"></div>
       </div>
     </section>
 
